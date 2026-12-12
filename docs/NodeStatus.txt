@@ -1,0 +1,56 @@
+
+Node Status Feature - Requirements
+==================================
+
+A module which publishes certain node status information via MQTT on a periodic basis
+This module should have a well defined interface to the application and the minimum of coupling.
+It is intended that this module may be added to other applications with relatively
+little modification.
+
+The status parameters to be published are:-
+
+UpTime                  Uptime in minutes (int)
+RSSI                    Wifi signal strength in dBm (int)
+Status                  Node Status (int)
+Error                   Node Error Code (int)
+Battery                 Optional battery level (float) - applies to battery powered nodes
+
+Each parameter will be published on a separate MQTT topic. The form of the topic is:-
+
+    root/parameter
+
+where 'root' is a string of up to 10 characters set when the module is instantiated
+and 'parameter' is the parameter name from the list above.
+
+The Application interface for this module should have the following features:-
+
+    Facility to instantiate one or more instances of NodeStatus. 
+        Passing any necessary parameters such as the 'root' string and Wifi instance
+        (it can be assumed that the application will handle Wifi setup and operation)
+        If possible this module should create its own PubSub client
+
+    Facility for the application to register a callback function for each parameter
+        If no callback is registered then that parameter is not published
+
+
+Operation
+
+    Once instantiated, the module should operate on a one minute cycle.
+        For each registered callBack:-
+            invoke the callBack function
+            publish the value on the corresponding topic (non retained)
+
+    Last Will value:-
+        Each parameter should have a Last Will Value of Zero
+
+
+
+
+
+
+
+Added both sensor topics to the existing one-minute MQTT publishing cycle:
+
+track/sensor/node2B/UpTime publishes uptime in whole minutes as an integer.
+track/sensor/node2B/RSSI publishes Wi-Fi signal strength in dBm as an integer.
+Documented the topics in README.md. The firmware build succeeded with pio run, and git diff --check reported no whitespace issues.
