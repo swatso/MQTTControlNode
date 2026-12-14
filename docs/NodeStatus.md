@@ -19,7 +19,7 @@ A parameter is only published if a callback is registered for it.
 ## Usage
 
 ```cpp
-NodeStatus nodeStatus("track/sensor/node2B", "node2B-status", IPAddress(192, 168, 0, 2));
+NodeStatus nodeStatus("node2B", "node2B-status", IPAddress(192, 168, 0, 2));
 
 nodeStatus.onUpTime(getUpTimeMinutes);   // int (*)()
 nodeStatus.onRSSI(getRssi);

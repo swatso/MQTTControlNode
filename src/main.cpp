@@ -51,7 +51,7 @@ int getRssi() { return WiFi.RSSI(); }
 int getNodeStatus() { return configured ? (mqtt.connected() ? 2 : 1) : 0; }
 int getNodeError() { return nodeError; }
 
-NodeStatus nodeStatus("node2B", "node2B-status", IPAddress(192, 168, 0, 2));
+NodeStatus nodeStatus("node2C", "node2C-status", IPAddress(192, 168, 0, 2));
 
 #if ENABLE_SERIAL_DEBUG
 void onWifiEvent(WiFiEvent_t event, WiFiEventInfo_t info) {
